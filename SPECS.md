@@ -127,6 +127,10 @@ A user story is done when:
 ## 11. Open decisions for review
 
 - Initial number of backend services and exact database-per-service boundaries.
-- Authentication mechanism: managed identity provider, JWT, secure cookies, or another approach.
+- Authentication mechanism: **Keycloak via OIDC** is a candidate for a central
+  identity provider; other options include a managed identity provider, JWT, secure
+  cookies, or another approach. No provider is selected yet. If Keycloak is chosen,
+  Angular should use authorization code with PKCE and FastAPI should validate tokens
+  using Keycloak JWKS; Keycloak requires its own database.
 - Which fields require application-level encryption in addition to storage encryption.
 - Which reports and import formats belong to the first release.

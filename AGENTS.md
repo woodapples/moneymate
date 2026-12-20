@@ -47,8 +47,11 @@ claim that it exists until it has actually been created.
 - **Initial service count and database layout:** start with the smallest vertical
   slice; do not create all planned services up front. Record the chosen service
   and database boundaries in an ADR before implementation.
-- **Authentication mechanism and encryption scope:** define these in SPECS.md/ADRs
-  before implementing security-critical flows.
+- **Authentication mechanism:** **Keycloak via OIDC** is a candidate for a central
+  identity provider, but no provider is selected yet. If chosen, use authorization
+  code with PKCE in Angular and validate tokens in FastAPI via Keycloak JWKS.
+- **Encryption scope:** define this in SPECS.md/ADRs before implementing
+  security-critical flows.
 
 ## Working agreements for agents
 
