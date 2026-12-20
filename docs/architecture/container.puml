@@ -1,0 +1,23 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+' Status: draft for review. Traefik is selected; initial service/database boundaries remain open.
+' Before CI rendering, pin the C4-PlantUML include to a fixed version.
+
+title Container diagram for Moneymate
+
+Person(user, "Haushaltsnutzer", "Verwaltet das persönliche Haushaltsbuch")
+
+Container_Boundary(moneymate, "Moneymate") {
+    Container(spa, "Angular Frontend", "TypeScript, npm", "Oberfläche für Konten, Transaktionen und Berichte")
+    Container(gateway, "Traefik", "Edge Reverse Proxy/API Gateway", "REST-Routing, HTTPS und Docker-Compose-Integration")
+    Container(api, "Backend API", "Python, FastAPI, uv", "Domänenlogik; erster Vertical Slice, weitere Services später")
+    ContainerDb(db, "PostgreSQL", "Transaktionsdaten", "Persistenz; finale Datenbankaufteilung ist noch offen")
+}
+
+Rel(user, spa, "Verwendet die Oberfläche", "HTTPS")
+Rel(spa, gateway, "Ruft die API auf", "REST/HTTPS")
+Rel(gateway, api, "Leitet Anfragen weiter", "REST/internes Netz")
+Rel(api, db, "Liest und schreibt Daten", "SQL/TLS")
+
+@enduml
