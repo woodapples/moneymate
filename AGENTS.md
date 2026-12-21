@@ -61,7 +61,9 @@ claim that it exists until it has actually been created.
   first vertical slice on Figma, and use the later prototype for broader UI refinement.
 - Keep domain logic independent from transport and infrastructure where practical.
 - Add or update tests, linting, and documentation with each change.
-- Use ADRs for significant architecture choices and original PlantUML for C4 diagrams.
+- Use ADRs for significant architecture choices.
+- Keep diagrams simple and use **vanilla PlantUML only**: no external includes,
+  C4-PlantUML macros, or other diagram libraries.
 - Do not commit secrets, private keys, private planning details, or copied book content
   to the public repo.
 - Do not publish, deploy, or change shared external systems without authorization.
