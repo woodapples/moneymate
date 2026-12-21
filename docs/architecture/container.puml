@@ -6,6 +6,8 @@
 
 title Container diagram for Moneymate
 
+top to bottom direction
+
 Person(user, "Haushaltsnutzer", "Verwaltet das persönliche Haushaltsbuch")
 
 Container_Boundary(moneymate, "Moneymate") {

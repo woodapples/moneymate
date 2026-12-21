@@ -1,16 +1,16 @@
 @startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 
-' Status: draft for review; original project-specific C4 diagram.
-' Before CI rendering, pin the C4-PlantUML include to a fixed version.
+title System Context Diagram for Moneymate
 
-title System Context diagram for Moneymate
+top to bottom direction
 
-Person(user, "Haushaltsnutzer", "Verwaltet das persönliche Haushaltsbuch")
-System(moneymate, "Moneymate", "Erfasst Konten, Transaktionen, Kategorien und Budgets")
-System_Ext(kmymoney, "kMyMoney", "Bestehendes Haushaltsbuch als Importquelle")
+skinparam rectangle {
+}
 
-Rel(user, moneymate, "Nutzt das System", "HTTPS")
-Rel(kmymoney, moneymate, "Liefert Importdaten", "OFX/QIF/CSV, manueller Import")
+actor "Haushaltsnutzer" as user
+
+rectangle "Moneymate\n\nPersönliches Haushaltsbuch für Konten,\nTransaktionen, Budgets und Auswertungen." as moneymate
+
+user --> moneymate : "Erfasst Finanzen, importiert/exportiert Daten\nund betrachtet Auswertungen"
 
 @enduml
