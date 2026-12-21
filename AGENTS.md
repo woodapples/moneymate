@@ -65,6 +65,8 @@ claim that it exists until it has actually been created.
 - Do not commit secrets, private keys, private planning details, or copied book content
   to the public repo.
 - Do not publish, deploy, or change shared external systems without authorization.
+- **Never create a git commit** (`git commit`), not even when asked indirectly.
+  Show the changes to the user and leave committing entirely to them.
 
 ## Security baseline
 
