@@ -9,15 +9,21 @@ top to bottom direction
 actor "Haushaltsnutzer" as user
 
 rectangle "Moneymate" as moneymate {
-    component "Angular Frontend\nTypeScript, npm\n\nOberfläche für Konten, Transaktionen und Berichte" as spa
-    component "Traefik\nEdge Reverse Proxy/API Gateway\n\nREST-Routing, HTTPS und Docker-Compose-Integration" as gateway
-    component "Backend API\nPython, FastAPI, uv\n\nDomänenlogik; erster Vertical Slice, weitere Services später" as api
-    database "PostgreSQL\nTransaktionsdaten\n\nPersistenz; finale Datenbankaufteilung ist noch offen" as db
+    component "Web Application \n\nAngular Frontend; TypeScript, npm \n\nOberfläche für Konten, Transaktionen und Berichte" as spa
+    component "Traefik \nEdge Reverse Proxy/API Gateway \n\nREST-Routing, HTTPS und Docker-Compose-Integration" as gateway
+    package "Backend Network" {
+        component "Backend API (BFF) \nPython, FastAPI, uv \n\nDomänenlogik; erster Vertical Slice, weitere Services später" as bff
+        package "Database Network" {
+        component "Backend Service (SVC) \nPython, FastAPI, uv, \n\n Businesslogik, für Diagrammme und schreiben in die Datenbank" as svc
+        database "PostgreSQL \nTransaktionsdaten \n\nPersistenz; finale Datenbankaufteilung ist noch offen" as db
+        }
+    }
 }
 
-user --> spa : "Verwendet die Oberfläche\nHTTPS"
-spa --> gateway : "Ruft die API auf\nREST/HTTPS"
-gateway --> api : "Leitet Anfragen weiter\nREST/internes Netz"
-api --> db : "Liest und schreibt Daten\nSQL/TLS"
+user --> spa : "Verwendet die Oberfläche \nHTTPS"
+spa --> gateway : "Ruft die API auf \ngRPC/HTTPS"
+gateway --> bff : "Leitet Anfragen weiter \n/gRPC internes Netz"
+bff --> svc : "Businesslogik, leitet Daten an \ndie Datenbank weiter, erstellt Diagramme"
+svc --> db : "Liest und schreibt Daten \nSQL/TLS"
 
 @enduml
